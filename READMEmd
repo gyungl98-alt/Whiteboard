@@ -1,0 +1,15 @@
+# Whiteboard Pro
+
+A lightweight, persistent whiteboard tool built with HTML, CSS, and JavaScript.  
+Features include sketching, annotation, offline support, and export options (PNG, SVG, PDF).
+
+## ✨ Features
+- Pen, highlighter, shapes, and text tools
+- Autosave with local storage
+- Export boards as PNG, SVG, or PDF
+- Versioning to revert snapshots
+
+## 🚀 Getting Started
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/gyungl98-alt/Whiteboard.git
