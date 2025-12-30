@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Whiteboard Pro — Tool</title>
+
+  <!-- Embedded CSS: copy to style.css if you prefer separate file -->
+  <style>
+    :root{
+      --primary:#4A90E2;
+      --accent:#F5A623;
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --radius:12px;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Container */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:0 20px;}
+
+    /* Header */
+    header{
+      background:linear-gradient(90deg, rgba(74,144,226,0.95), rgba(74,144,226,0.9));
+      color:#fff;
+      position:sticky;top:0;z-index:60;
+      box-shadow:0 6px 18px rgba(10,20,40,0.08);
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:var(--max-width);margin:0 auto}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem}
+    .brand .logo{
+      width:40px;height:40px;border-radius:8px;background:#fff;color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    nav.desktop{display:flex;gap:18px;align-items:center}
+    nav.desktop a{color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+    nav.desktop a:hover{background:rgba(255,255,255,0.08)}
+
+    /* Mobile menu */
+    .menu-btn{display:none;background:transparent;border:0;color:#fff;font-size:1.4rem}
+    nav.mobile{display:none;flex-direction:column;gap:8px;padding:12px}
+
+    /* Hero */
+    .hero{
+      padding:48px 0 28px;
+      background:linear-gradient(180deg, rgba(74,144,226,0.06), transparent 60%);
+    }
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    .hero-title{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:800;color:#0f172a;margin-bottom:12px}
+    .hero-sub{color:var(--muted);margin-bottom:18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;
+      background:#fff;color:var(--primary);box-shadow:0 6px 18px rgba(74,144,226,0.12);
+    }
+    .btn.secondary{background:transparent;color:var(--primary);border:2px solid rgba(74,144,226,0.12)}
+
+    /* Tool frame area */
+    .tool-panel{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:14px;
+      box-shadow:0 8px 30px rgba(15,23,42,0.06);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .tool-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .tool-toolbar .meta{color:var(--muted);font-size:0.95rem}
+    .tool-frame{
+      background:#f3f6fb;border-radius:10px;overflow:hidden;border:1px solid rgba(15,23,42,0.04);
+      min-height:420px;height:60vh;display:flex;align-items:center;justify-content:center;
+    }
+    .tool-frame iframe{width:100%;height:100%;border:0;display:block}
+
+    /* Features */
+    .features{padding:34px 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{
+      background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(12,18,30,0.04);
+      display:flex;flex-direction:column;gap:10px;align-items:flex-start;
+    }
+    .card .icon{font-size:1.6rem;background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff;padding:10px;border-radius:10px}
+    .card h4{margin-top:6px;font-size:1.05rem}
+    .card p{color:var(--muted);font-size:0.95rem}
+
+    /* Timeline */
+    .timeline{padding:28px 0}
+    .timeline-list{display:flex;flex-direction:column;gap:14px;max-width:900px;margin:0 auto}
+    .timeline-item{display:flex;gap:14px;align-items:flex-start}
+    .timeline-item .dot{width:12px;height:12px;border-radius:50%;background:var(--primary);margin-top:6px;flex:0 0 12px}
+    .timeline-item .content{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(12,18,30,0.04);flex:1}
+    .timeline-item .content strong{display:block;margin-bottom:6px}
+
+    /* Footer */
+    footer{padding:28px 0;background:transparent;color:var(--muted)}
+    .footer-inner{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .footer-links{display:flex;gap:12px;flex-wrap:wrap}
+    .footer-links a{color:var(--muted);text-decoration:none;font-weight:600}
+
+    /* Small screens */
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr;gap:18px;padding:0 18px}
+      .tool-frame{min-height:360px;height:50vh}
+    }
+    @media (max-width:720px){
+      nav.desktop{display:none}
+      .menu-btn{display:block}
+      nav.mobile{display:flex}
+      .tool-frame{min-height:320px;height:48vh}
+      .hero{padding:28px 0}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">WB</div>
+        <div>
+          <div style="font-size:0.95rem">Whiteboard Pro</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.9);margin-top:2px">Draw • Annotate • Persist</div>
+        </div>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="desktop" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+
+      <!-- Mobile toggle -->
+      <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMobile()">
+        ☰
+      </button>
+    </div>
+
+    <!-- Mobile nav (hidden by default on wide screens) -->
+    <nav id="mobile-nav" class="mobile wrap" style="display:none">
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">Draw. Annotate. Export.</h1>
+          <p class="hero-sub">A lightweight, persistent whiteboard that works across devices. Start sketching ideas and save them instantly.</p>
+          <div class="cta-row">
+            <a class="btn" href="./index.html">Start Drawing</a>
+            <a class="btn secondary" href="./about.html">Learn More</a>
+          </div>
+        </div>
+
+        <!-- Tool panel (right column on wide screens) -->
+        <div class="tool-panel" aria-label="Tool preview">
+          <div class="tool-toolbar">
+            <div class="meta">Tool Preview</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" onclick="openInNew()">Open Full</button>
+            </div>
+          </div>
+
+          <div class="tool-frame" role="region" aria-label="Whiteboard frame">
+            <!-- Replace src with your tool path or embed your canvas here -->
+            <iframe src="./index.html" title="Whiteboard Pro Tool"></iframe>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;color:var(--muted)">
+            <div>Autosave: <strong style="color:#0f172a">Enabled</strong></div>
+            <div>Last saved: <span id="lastSaved">—</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h2 style="font-size:1.15rem">Key Features</h2>
+        <div style="color:var(--muted);font-weight:600">Device friendly • Offline support</div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">🎨</div>
+          <h4>Sketch & Annotate</h4>
+          <p>Pen, highlighter, shapes and text — everything you need to capture ideas quickly.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📂</div>
+          <h4>Persistent Storage</h4>
+          <p>Boards are saved locally and can sync to your storage when available.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📤</div>
+          <h4>Export Options</h4>
+          <p>Export boards as PNG, SVG, or PDF for sharing and presentations.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🔁</div>
+          <h4>Versioning</h4>
+          <p>Quickly revert to previous snapshots of your board when you need to undo big changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline">
+      <div class="wrap">
+        <h2 style="text-align:center;margin-bottom:14px">Our Journey</h2>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="content">
+              <strong>Idea</strong>
+              <div style="color:var(--muted)">Conceptualized the need for a persistent, lightweight whiteboard.</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="content">
+              <strong>Prototype</strong>
+              <div style="color:var(--muted)">Built a fast prototype with core drawing and save features.</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="content">
+              <strong>Launch</strong>
+              <div style="color:var(--muted)">Public release with export and offline support.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div style="font-weight:700">Whiteboard Pro</div>
+      <div class="footer-links">
+        <a href="./about.html">About</a>
+        <a href="./contact.html">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div style="color:var(--muted);font-size:0.95rem">&copy; <span id="year"></span> Whiteboard Pro</div>
+    </div>
+  </footer>
+
+  <!-- Minimal JS -->
+  <script>
+    // Mobile menu toggle
+    function toggleMobile(){
+      const nav = document.getElementById('mobile-nav');
+      const btn = document.querySelector('.menu-btn');
+      const isOpen = nav.style.display === 'flex';
+      nav.style.display = isOpen ? 'none' : 'flex';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    // Open tool in new tab (replace with your full tool URL if needed)
+    function openInNew(){
+      const iframe = document.querySelector('.tool-frame iframe');
+      if(iframe && iframe.src) window.open(iframe.src, '_blank');
+    }
+
+    // Last saved demo (replace with real hook from your tool)
+    function updateLastSaved(){
+      const el = document.getElementById('lastSaved');
+      const d = new Date();
+      el.textContent = d.toLocaleString();
+    }
+    // Demo: update last saved every 10s
+    updateLastSaved();
+    setInterval(updateLastSaved, 10000);
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

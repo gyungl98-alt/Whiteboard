@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Whiteboard Pro</title>
+  <meta name="description" content="Whiteboard Pro is a persistent, accessible, and device-friendly drawing tool with layers, export, and JSON import/export." />
+  <meta name="theme-color" content="#0b5fff" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="About Whiteboard Pro" />
+  <meta property="og:description" content="Persistent, accessible whiteboard for sketching, annotating, layers, export, and JSON import/export." />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="About Whiteboard Pro" />
+  <meta name="twitter:description" content="Persistent, accessible whiteboard with layers, export, and JSON import/export." />
+
+  <!-- Canonical (adjust href to your deployment URL) -->
+  <link rel="canonical" href="/about.html" />
+
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="/favicon.ico" />
+
+  <!-- Styles -->
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #12161b;
+      --text: #e7eef8;
+      --muted: #a9b3c3;
+      --brand: #0b5fff;
+      --brand-contrast: #ffffff;
+      --border: #1f2630;
+      --focus: #87b3ff;
+      --content-max: 980px;
+      --radius: 12px;
+      --shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f9fc;
+        --surface: #ffffff;
+        --text: #0b1220;
+        --muted: #4b5b73;
+        --border: #e3e8ef;
+        --focus: #0b5fff;
+        --shadow: 0 8px 30px rgba(11, 18, 32, 0.08);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html:focus-within { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: -999px;
+    }
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .wrap {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand__logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--brand), #49a1ff);
+      box-shadow: var(--shadow);
+    }
+    .brand__name {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.2px;
+    }
+
+    nav {
+      margin-top: 12px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+    }
+    nav a[aria-current="page"] {
+      background: rgba(11,95,255,0.12);
+      border-color: rgba(11,95,255,0.35);
+    }
+
+    main {
+      padding: 24px 0 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.3;
+      margin: 0 0 10px 0;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem);
+      letter-spacing: 0.3px;
+    }
+    h2 {
+      font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem);
+      margin-top: 14px;
+    }
+    p { margin: 0 0 10px 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 880px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    li {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.02);
+    }
+    li strong {
+      font-weight: 650;
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.95em;
+      color: var(--text);
+    }
+
+    .notice {
+      background: rgba(11,95,255,0.12);
+      border: 1px solid rgba(11,95,255,0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+    }
+
+    .muted { color: var(--muted); }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn--primary {
+      background: var(--brand);
+      color: var(--brand-contrast);
+      border-color: transparent;
+    }
+    .btn:hover { opacity: 0.95; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .footer-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .footer-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .small { font-size: 0.925rem; }
+
+    /* Accessibility preferences */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    /* Focus styles */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+  </style>
+
+  <!-- Structured data (basic) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Whiteboard Pro",
+    "description": "A persistent, accessible, and device-friendly drawing tool with layers, export, and JSON import/export.",
+    "applicationCategory": "DrawingApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header role="banner">
+    <div class="wrap">
+      <div class="brand" aria-label="Whiteboard Pro">
+        <div class="brand__logo" aria-hidden="true"></div>
+        <div class="brand__name">Whiteboard Pro</div>
+      </div>
+      <nav aria-label="Primary">
+      
+        <a href="./index.html">Open Whiteboard</a>
+        <a href="./about.html" aria-current="page">About</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <article class="card" aria-labelledby="title">
+        <h1 id="title">About Whiteboard Pro</h1>
+        <p>Whiteboard Pro is a persistent, accessible, and device-friendly drawing tool that allows you to sketch, annotate, and manage layers with ease. It supports drawing, erasing, adding text, selecting elements, undo/redo actions, exporting and saving boards, and importing/exporting JSON data.</p>
+
+        <div class="cta-row" role="group" aria-label="Primary actions">
+          <a class="btn btn--primary" href="./index.html">Open Whiteboard</a>
+          <a class="btn" href="./contact.html">Send feedback</a>
+        </div>
+      </article>
+
+      <section class="grid" aria-label="Details">
+        <article class="card" aria-labelledby="features-title">
+          <h2 id="features-title">Features</h2>
+          <ul aria-describedby="features-desc">
+            <p id="features-desc" class="muted">Core capabilities designed for speed, clarity, and control.</p>
+            <li><strong>Draw, erase, and add text:</strong> Create freehand sketches, clean up with eraser, and annotate with crisp text.</li>
+            <li><strong>Selection tool with move and scale:</strong> Grab elements to reposition or resize precisely.</li>
+            <li><strong>Undo and redo:</strong> Step through history to correct or explore ideas quickly.</li>
+            <li><strong>Export and save:</strong> Export boards and save progress for later sessions.</li>
+            <li><strong>Clear board:</strong> Reset the canvas instantly when you want a fresh start.</li>
+            <li><strong>Layer management:</strong> Send items to top/bottom or pin to background for structured layouts.</li>
+            <li><strong>JSON import/export:</strong> Transfer boards between sessions or devices with reliable data exchange.</li>
+          </ul>
+        </article>
+
+        <article class="card" aria-labelledby="usage-title">
+          <h2 id="usage-title">Usage instructions</h2>
+          <ul>
+            <li><strong>Pan the canvas:</strong> Use middle mouse button or hold <span class="kbd">Shift</span> and drag.</li>
+            <li><strong>Zoom in/out:</strong> Use the mouse wheel for precise scaling.</li>
+            <li><strong>Keyboard shortcuts:</strong> <span class="kbd">D</span> for Draw, <span class="kbd">E</span> for Erase, <span class="kbd">T</span> for Text, <span class="kbd">S</span> for Select.</li>
+          </ul>
+          <div class="notice" role="note">
+            Tip: Combine zoom and pan for quick navigation across large boards.
+          </div>
+        </article>
+      </section>
+
+      <section class="card" aria-labelledby="accessibility-title">
+        <h2 id="accessibility-title">Accessibility and performance</h2>
+        <ul>
+          <li><strong>Keyboard-first navigation:</strong> Semantic structure, skip link, and visible focus states.</li>
+          <li><strong>Reduced motion support:</strong> Honors system preferences to minimize animation.</li>
+          <li><strong>Responsive design:</strong> Optimized for desktops, tablets, and phones.</li>
+          <li><strong>High contrast UI:</strong> Readable typography and balanced color contrast for clarity.</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p>For support or feedback, contact us at <a href="mailto:support@whiteboardpro.com">support@whiteboardpro.com</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="wrap footer-columns">
+      <div>
+        <p class="small">© <span id="year"></span> Whiteboard Pro. All rights reserved.</p>
+        <p class="small">Built with performance, accessibility, and user-first design.</p>
+      </div>
+      <div>
+        <p class="small">Docs: <a href="/docs.html">Getting started</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal enhancement: current year, safe focus to main via skip link
+    (function () {
+      var y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
